@@ -7,6 +7,10 @@
 
 Dépôt GitHub : <https://github.com/ck526438-lgtm/codunk-pro>
 
+- **Site vitrine** : <https://ck526438-lgtm.github.io/codunk-pro/>
+- **Application web (dans le navigateur)** : <https://ck526438-lgtm.github.io/codunk-pro/app/>
+- **Téléchargements Windows** : <https://github.com/ck526438-lgtm/codunk-pro/releases>
+
 ---
 
 ## Fonctionnalités
@@ -49,6 +53,7 @@ npm run dev          # lance l'application en mode développement
 npm run typecheck    # TypeScript strict (main + renderer)
 npm test             # tests unitaires Vitest
 npm run build        # compile main, preload et renderer dans out/
+npm run build:web    # construit le site et l'application web dans dist-web/
 ```
 
 ### Générer l'installateur Windows
@@ -59,6 +64,27 @@ npm run dist:win     # produit release/CODUNK-PRO-Setup-1.0.0.exe et release/COD
 ```
 
 L'installateur NSIS permet de choisir le dossier d'installation et crée les raccourcis Bureau et Menu Démarrer. La version portable ne nécessite aucune installation.
+
+## Version web (GitHub Pages)
+
+Le dépôt publie automatiquement sur GitHub Pages (workflow `.github/workflows/pages.yml`, à chaque push sur `main`) :
+
+- une **page vitrine** statique (`web/index.html`, `web/site.css`) ;
+- l'**application web complète** (`web/app/`, construite avec Vite dans `dist-web/app/`) : notes, tâches, outils texte, assistant IA optionnel, thème clair/sombre, export/import.
+
+```bash
+npm run build:web     # génère dist-web/ (vitrine + application web)
+npm run preview:web   # prévisualise l'application web en local
+```
+
+Dans la version navigateur, `src/web/api.ts` implémente la même interface `CodunkApi` que le preload Electron, mais stocke les données dans le **localStorage** du navigateur :
+
+- aucune donnée n'est envoyée à un serveur CODUNK (il n'y en a pas) ;
+- la **clé API** est conservée dans le localStorage, **non chiffrée** : à éviter sur un ordinateur partagé ;
+- pour Ollama depuis le navigateur, autorisez l'origine du site : `OLLAMA_ORIGINS=https://ck526438-lgtm.github.io ollama serve` ;
+- l'export/import et la sauvegarde se font par téléchargement de fichiers JSON.
+
+La version Windows reste recommandée pour la base SQLite (FTS5), le chiffrement DPAPI de la clé API et la sauvegarde `.db`.
 
 ## Utiliser l'assistant IA (optionnel)
 
@@ -94,16 +120,20 @@ src/
 │   └── window.ts         Fenêtre principale (sandbox, contextIsolation)
 ├── preload/              Pont sécurisé window.codunk (contextBridge)
 ├── shared/               Types, schémas Zod, canaux IPC, erreurs — partagés main/renderer
+├── web/                  Adaptateur navigateur (localStorage) de l'API CodunkApi
 └── renderer/             Interface React 19 + TypeScript
     ├── components/       UI réutilisable (Boutons, Modales, Toasts, Barre latérale…)
     ├── features/         Dashboard, Notes, Tâches, Outils, Assistant, Paramètres
     ├── lib/              Thème, formatage, outils texte purs, rendu Markdown assaini
     └── styles/           Jetons de design (clair/sombre) + styles globaux
-tests/unit/               Tests Vitest (outils, schémas, dépôts SQLite/FTS, IA, Markdown)
+web/                      Point d'entrée de l'application web + page vitrine statique (GitHub Pages)
+.github/workflows/        Déploiement automatique sur GitHub Pages
+tests/unit/               Tests Vitest (outils, schémas, dépôts SQLite/FTS, IA, Markdown, API web)
 scripts/generate-icon.mjs Générateur d'icône PNG sans dépendance
+scripts/build-web.mjs     Construction du site GitHub Pages dans dist-web/
 ```
 
-**Choix techniques** : Electron 45, electron-vite, React 19, TypeScript strict, better-sqlite3 avec FTS5 (recherche plein texte), Zod 4, marked + DOMPurify, lucide-react, electron-builder (NSIS + portable), Vitest.
+**Choix techniques** : Electron 45, electron-vite, React 19, TypeScript strict, better-sqlite3 avec FTS5 (recherche plein texte), Zod 4, marked + DOMPurify, lucide-react, electron-builder (NSIS + portable), Vite (application web), Vitest, GitHub Actions / GitHub Pages.
 
 ## Données et sauvegarde
 

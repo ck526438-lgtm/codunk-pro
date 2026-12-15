@@ -8,11 +8,13 @@
     "paths": {
       "@shared/*": ["src/shared/*"],
       "@main/*": ["src/main/*"],
-      "@renderer/*": ["src/renderer/src/*"]
+      "@renderer/*": ["src/renderer/src/*"],
+      "@web/*": ["src/web/*"]
     }
   },
   "include": [
     "electron.vite.config.ts",
+    "vite.web.config.mts",
     "vitest.config.ts",
     "src/main/**/*",
     "src/preload/**/*",

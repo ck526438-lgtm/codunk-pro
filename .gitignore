@@ -4,6 +4,7 @@ release/
 release-out/
 release-build/
 dist/
+dist-web/
 .vite/
 *.log
 .DS_Store

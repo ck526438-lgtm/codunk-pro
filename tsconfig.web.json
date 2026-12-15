@@ -3,16 +3,21 @@
   "compilerOptions": {
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
-    "types": ["vite/client"],
+    "types": ["vite/client", "node"],
     "baseUrl": ".",
     "paths": {
       "@shared/*": ["src/shared/*"],
-      "@renderer/*": ["src/renderer/src/*"]
+      "@renderer/*": ["src/renderer/src/*"],
+      "@main/*": ["src/main/*"],
+      "@web/*": ["src/web/*"]
     }
   },
   "include": [
     "src/renderer/src/**/*",
     "src/shared/**/*",
+    "src/web/**/*",
+    "web/app/**/*",
+    "vite.web.config.mts",
     "src/preload/global.d.ts"
   ]
 }

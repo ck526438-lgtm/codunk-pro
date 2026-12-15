@@ -58,6 +58,7 @@ export function SettingsView(): JSX.Element {
   const [testResult, setTestResult] = useState<AiTestResult | null>(null)
   const [dataAction, setDataAction] = useState<DataAction>(null)
   const [importConfirmOpen, setImportConfirmOpen] = useState(false)
+  const isWeb = appInfo?.platform === 'web'
 
   const load = useCallback(async (): Promise<void> => {
     setLoading(true)
@@ -138,7 +139,12 @@ export function SettingsView(): JSX.Element {
       setAiConfig(await api.ai.setApiKey(key))
       setApiKeyInput('')
       setTestResult(null)
-      toast('Clé API enregistrée (chiffrée sur cet appareil).', 'success')
+      toast(
+        appInfo?.platform === 'web'
+          ? 'Clé API enregistrée dans ce navigateur.'
+          : 'Clé API enregistrée (chiffrée sur cet appareil).',
+        'success',
+      )
     } catch (error) {
       toast(errorMessage(error), 'error')
     } finally {
@@ -290,6 +296,13 @@ export function SettingsView(): JSX.Element {
               <p className="settings-note">
                 Prérequis : Ollama installé et démarré sur votre machine (commande <code>ollama serve</code>),
                 puis un modèle téléchargé (par exemple <code>ollama pull llama3.2</code>).
+                {isWeb ? (
+                  <>
+                    {' '}
+                    Dans le navigateur, autorisez aussi l'origine du site :{' '}
+                    <code>OLLAMA_ORIGINS=https://ck526438-lgtm.github.io ollama serve</code>.
+                  </>
+                ) : null}
               </p>
               <div className="field-row">
                 <label className="field">
@@ -364,9 +377,13 @@ export function SettingsView(): JSX.Element {
                   ) : null}
                 </div>
                 <p className="settings-note">
-                  {hasApiKey
-                    ? "Une clé est enregistrée, chiffrée par le système (DPAPI). Elle reste sur cet appareil et n'est envoyée qu'au fournisseur lors de vos requêtes. Elle n'apparaît jamais en clair."
-                    : "Aucune clé n'est enregistrée. La clé est chiffrée par le système (DPAPI), reste sur cet appareil et n'est envoyée qu'au fournisseur lors de vos requêtes. Elle n'apparaît jamais en clair."}
+                  {isWeb
+                    ? hasApiKey
+                      ? "Une clé est enregistrée dans le stockage local de ce navigateur (non chiffrée). Elle n'est envoyée qu'au fournisseur lors de vos requêtes. N'utilisez pas cette version sur un ordinateur partagé."
+                      : "La clé serait enregistrée dans le stockage local de ce navigateur (non chiffrée) et n'envoyée qu'au fournisseur lors de vos requêtes. N'utilisez pas cette version sur un ordinateur partagé."
+                    : hasApiKey
+                      ? "Une clé est enregistrée, chiffrée par le système (DPAPI). Elle reste sur cet appareil et n'est envoyée qu'au fournisseur lors de vos requêtes. Elle n'apparaît jamais en clair."
+                      : "Aucune clé n'est enregistrée. La clé est chiffrée par le système (DPAPI), reste sur cet appareil et n'est envoyée qu'au fournisseur lors de vos requêtes. Elle n'apparaît jamais en clair."}
                 </p>
               </div>
             </>
@@ -418,8 +435,9 @@ export function SettingsView(): JSX.Element {
           <div>
             <h3 id="settings-data">Vos données</h3>
             <p>
-              Tout est stocké localement dans une base SQLite. Exportez, importez ou sauvegardez vos données
-              quand vous le souhaitez.
+              {isWeb
+                ? "Tout est stocké localement dans le stockage de ce navigateur (localStorage). Exportez, importez ou sauvegardez vos données quand vous le souhaitez."
+                : "Tout est stocké localement dans une base SQLite. Exportez, importez ou sauvegardez vos données quand vous le souhaitez."}
             </p>
           </div>
         </header>
@@ -445,7 +463,7 @@ export function SettingsView(): JSX.Element {
             disabled={dataAction !== null && dataAction !== 'backup'}
             onClick={() => void handleBackup()}
           >
-            Sauvegarder la base (.db)
+            {isWeb ? 'Sauvegarder (JSON complet)' : 'Sauvegarder la base (.db)'}
           </Button>
         </div>
         <p className="settings-note">
@@ -473,7 +491,7 @@ export function SettingsView(): JSX.Element {
             <dd>{appInfo?.license ?? 'MIT'} — logiciel libre et open source</dd>
           </div>
           <div>
-            <dt>Base de données locale</dt>
+            <dt>{isWeb ? 'Stockage local' : 'Base de données locale'}</dt>
             <dd>
               <code>{appInfo?.dbPath ?? '—'}</code>
             </dd>
