@@ -1,0 +1,92 @@
+/* Design tokens — thèmes clair et sombre de CODUNK PRO. */
+
+:root {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono: 'Cascadia Code', 'Cascadia Mono', Consolas, 'SF Mono', ui-monospace, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  --transition: 160ms ease;
+  --sidebar-width: 236px;
+}
+
+:root[data-theme='light'] {
+  --bg: #f3f5fa;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eef1f7;
+  --bg-hover: #e6ebf4;
+  --border: #dde3ee;
+  --border-strong: #c5cfdf;
+  --text: #101828;
+  --text-muted: #55617a;
+  --text-faint: #8892a6;
+  --primary: #2f6bff;
+  --primary-hover: #1e57ea;
+  --primary-soft: #e6edff;
+  --on-primary: #ffffff;
+  --success: #157f3d;
+  --success-soft: #dcf7e6;
+  --warning: #a15c07;
+  --warning-soft: #fdf0d5;
+  --danger: #c22929;
+  --danger-soft: #fde8e8;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 12px 32px rgba(16, 24, 40, 0.14);
+  --focus-ring: 0 0 0 3px rgba(47, 107, 255, 0.35);
+  --user-bubble: #2f6bff;
+  --user-bubble-text: #ffffff;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0c1017;
+  --bg-elevated: #141a24;
+  --bg-subtle: #1a2231;
+  --bg-hover: #202a3c;
+  --border: #253145;
+  --border-strong: #35455f;
+  --text: #e9eef6;
+  --text-muted: #9aa7bd;
+  --text-faint: #6a788f;
+  --primary: #5b8cff;
+  --primary-hover: #7aa3ff;
+  --primary-soft: #1b2a4a;
+  --on-primary: #071120;
+  --success: #4ade80;
+  --success-soft: #12291c;
+  --warning: #fbbf24;
+  --warning-soft: #2e2410;
+  --danger: #f87171;
+  --danger-soft: #2d1517;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --focus-ring: 0 0 0 3px rgba(91, 140, 255, 0.45);
+  --user-bubble: #3d6ef5;
+  --user-bubble-text: #ffffff;
+  color-scheme: dark;
+}
+
+/* Palette de la barre latérale (identique dans les deux thèmes). */
+:root {
+  --sidebar-bg: linear-gradient(180deg, #0e1626 0%, #101b30 100%);
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-text: #c4cfe2;
+  --sidebar-text-strong: #ffffff;
+  --sidebar-muted: #7f8da6;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-active: rgba(91, 140, 255, 0.2);
+  --sidebar-active-text: #ffffff;
+}

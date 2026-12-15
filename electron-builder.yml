@@ -1,0 +1,45 @@
+appId: org.codunk.pro
+productName: CODUNK PRO
+copyright: Copyright © 2026 CODUNK PRO Contributors
+
+directories:
+  output: release
+  buildResources: resources
+
+files:
+  - out/**/*
+  - package.json
+
+# Le binaire natif SQLite (N-API) doit rester en dehors de l'archive asar.
+asarUnpack:
+  - "**/*.node"
+
+# Réutilise la distribution Electron locale (installée par npm) : build plus rapide
+# et fiable sous Windows, sans ré-extraction de l'archive zip.
+electronDist: node_modules/electron/dist
+
+# better-sqlite3 13+ fournit des binaires précompilés N-API : aucune recompilation.
+npmRebuild: false
+
+win:
+  icon: resources/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: CODUNK PRO
+  uninstallDisplayName: CODUNK PRO
+  artifactName: CODUNK-PRO-Setup-${version}.${ext}
+
+portable:
+  artifactName: CODUNK-PRO-Portable-${version}.${ext}
